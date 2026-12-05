@@ -5,6 +5,23 @@ import { Icon } from './ui.jsx';
 export default function Navbar() {
   const [active, setActive] = useState('home');
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState(
+    () => document.documentElement.getAttribute('data-theme') || 'light',
+  );
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#f6f4ef');
+    try {
+      localStorage.setItem('theme', theme);
+    } catch (error) {
+      /* storage unavailable - theme still works for this visit */
+    }
+  }, [theme]);
+
+  const isDark = theme === 'dark';
+  const toggleTheme = () => setTheme((value) => (value === 'dark' ? 'light' : 'dark'));
 
   useEffect(() => {
     const sections = nav.links
@@ -85,6 +102,15 @@ export default function Navbar() {
           </ul>
 
           <div className="nav-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              onClick={toggleTheme}
+            >
+              <Icon key={theme} name={isDark ? 'sun' : 'moon'} size={20} />
+            </button>
             <a className="btn btn-primary btn-small nav-cta" href={nav.cta.href}>
               {nav.cta.label}
               <Icon name="arrowUpRight" size={15} />
