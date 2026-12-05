@@ -12,12 +12,7 @@ export default function Navbar() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#f6f4ef');
-    try {
-      localStorage.setItem('theme', theme);
-    } catch (error) {
-      /* storage unavailable - theme still works for this visit */
-    }
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#f6efdb');
   }, [theme]);
 
   const isDark = theme === 'dark';
@@ -99,6 +94,17 @@ export default function Navbar() {
                 <Icon name="arrowUpRight" size={15} />
               </a>
             </li>
+            <li className="nav-mobile-cta">
+              <a
+                className="btn btn-ghost btn-small"
+                href={profile.resume.href}
+                download={profile.resume.filename}
+                onClick={() => setOpen(false)}
+              >
+                {profile.resume.label}
+                <Icon name="download" size={15} />
+              </a>
+            </li>
           </ul>
 
           <div className="nav-actions">
@@ -111,6 +117,14 @@ export default function Navbar() {
             >
               <Icon key={theme} name={isDark ? 'sun' : 'moon'} size={20} />
             </button>
+            <a
+              className="btn btn-ghost btn-small nav-resume"
+              href={profile.resume.href}
+              download={profile.resume.filename}
+            >
+              {profile.resume.label}
+              <Icon name="download" size={15} />
+            </a>
             <a className="btn btn-primary btn-small nav-cta" href={nav.cta.href}>
               {nav.cta.label}
               <Icon name="arrowUpRight" size={15} />

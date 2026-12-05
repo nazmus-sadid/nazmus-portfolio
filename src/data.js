@@ -8,6 +8,11 @@ export const profile = {
   hometown: 'Chandpur',
   email: 'nsadid.2003@gmail.com',
   photo: '/images/profile.jpg',
+  resume: {
+    label: 'Resume',
+    href: '/Nazmus_Sadid_CV.pdf',
+    filename: 'Nazmus_Sadid_CV.pdf',
+  },
   githubUser: 'nazmus-sadid',
   github: 'https://github.com/nazmus-sadid',
   linkedin: 'https://www.linkedin.com/in/nazmus-sadid-34140244b/',
@@ -31,6 +36,7 @@ export const nav = {
   links: [
     { label: 'Home', href: '#home' },
     { label: 'About', href: '#about' },
+    { label: 'Education', href: '#education' },
     { label: 'Skills', href: '#skills' },
     { label: 'Projects', href: '#projects' },
     { label: 'Research', href: '#research' },
@@ -265,6 +271,53 @@ export const research = {
       title: 'How I want to work',
       description: 'Learn from the literature, build to test ideas, and document the results clearly.',
       icon: 'book',
+    },
+  ],
+};
+
+export const educationSection = {
+  heading: {
+    eyebrow: undefined,
+    title: 'Education',
+    subtitle: 'My academic path, from secondary school to university.',
+  },
+  // Newest first. To show more info on a card, fill its `details` list,
+  // for example: { label: 'GPA', value: '5.00' }, { label: 'Group', value: 'Science' },
+  // { label: 'Year', value: '2022' }. Leave `details` empty to hide it.
+  items: [
+    {
+      level: 'bsc',
+      period: '2024 – Present · Expected 2028',
+      title: 'B.Sc. in Software Engineering',
+      institution: 'Daffodil International University (DIU)',
+      description:
+        'Studying software engineering and building full-stack projects, team apps and hackathon builds alongside my coursework.',
+      icon: 'graduation',
+      details: [
+        { label: 'Status', value: 'Currently in 3rd year' },
+        {
+          label: 'Key courses',
+          value: 'Object-Oriented Programming (Java), Data Structures, Database Systems',
+        },
+      ],
+    },
+    {
+      level: 'hsc',
+      period: 'Completed',
+      title: 'Higher Secondary Certificate (HSC)',
+      institution: 'Tamirul Millat Kamil Madrasha',
+      description: 'Completed my Higher Secondary education at Tamirul Millat Kamil Madrasha.',
+      icon: 'book',
+      details: [],
+    },
+    {
+      level: 'ssc',
+      period: 'Completed',
+      title: 'Secondary School Certificate (SSC)',
+      institution: 'Al Amin Model Madrasha',
+      description: 'Completed my Secondary School Certificate at Al Amin Model Madrasha.',
+      icon: 'book',
+      details: [],
     },
   ],
 };

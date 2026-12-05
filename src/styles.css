@@ -1,24 +1,23 @@
 :root {
-  --bg: #f6f4ef;
-  --surface-solid: #efece4;
+  --bg: #f6efdb;
+  --surface-solid: #f6efdb;
   --accent: #1b4332;
-  --text: #1a2421;
+  --text: #14201a;
   --muted: #5c6b64;
 
-  --bg-soft: #f0ede5;
-  --surface: rgba(239, 236, 228, 0.86);
+  --bg-soft: #f6efdb;
+  --surface: rgba(var(--surface-rgb), 0.86);
   --border: rgba(var(--ink-rgb), 0.14);
   --accent-2: #3f6b52;
   --accent-3: #8c6239;
-  --on-accent: #ffffff;
+  --on-accent: #f6efdb;
 
   --ink-rgb: 27, 67, 50;
-  --glass-rgb: 255, 255, 255;
-  --bg-rgb: 246, 244, 239;
-  --bg-soft-rgb: 240, 237, 229;
+  --glass-rgb: 246, 239, 219;
+  --bg-rgb: 246, 239, 219;
   --accent-2-rgb: 63, 107, 82;
   --accent-3-rgb: 140, 98, 57;
-  --text-rgb: 26, 36, 33;
+  --text-rgb: 20, 32, 26;
   --btn-gradient: linear-gradient(135deg, #1b4332 0%, #2f6047 55%, #3f6b52 100%);
   --portrait-gradient: linear-gradient(150deg, #1b4332 0%, #3f6b52 58%, #8c6239 130%);
   color-scheme: light;
@@ -36,6 +35,8 @@
   --font-head: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --surface-rgb: 246, 239, 219;
+  --bg-soft-rgb: 246, 239, 219;
 }
 
 /* ---------- Dark theme ---------- */
@@ -66,6 +67,7 @@
   --shadow-md: 0 22px 60px rgba(0, 0, 0, 0.7);
 
   color-scheme: dark;
+  --surface-rgb: 21, 21, 21;
 }
 
 /* ---------- Theme toggle ---------- */
@@ -580,6 +582,12 @@ img {
   display: none;
 }
 
+@media (max-width: 1060px) {
+  .nav-resume {
+    display: none;
+  }
+}
+
 .menu-toggle {
   display: none;
   place-items: center;
@@ -716,6 +724,7 @@ img {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
+  column-gap: 0.32em;
   min-height: 1.8em;
   margin-top: 1.5rem;
   font-family: var(--font-head);
@@ -839,6 +848,7 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
 }
 
 .portrait-fallback {
@@ -1973,7 +1983,8 @@ img {
     font-size: 0.95rem;
   }
 
-  .nav-cta {
+  .nav-cta,
+  .nav-resume {
     display: none;
   }
 

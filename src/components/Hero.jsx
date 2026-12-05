@@ -48,6 +48,14 @@ export default function Hero() {
                 <Icon name="arrowRight" size={17} />
               </a>
             ))}
+            <a
+              className="btn btn-ghost"
+              href={profile.resume.href}
+              download={profile.resume.filename}
+            >
+              Download CV
+              <Icon name="download" size={17} />
+            </a>
           </div>
 
           <div className="hero-socials">

@@ -1,6 +1,6 @@
 import About from './components/About.jsx';
 import Contact from './components/Contact.jsx';
-import Experience from './components/Experience.jsx';
+import Education from './components/Education.jsx';
 import Footer from './components/Footer.jsx';
 import GitHubPanel from './components/GitHubPanel.jsx';
 import Hero from './components/Hero.jsx';
@@ -19,10 +19,10 @@ export default function App() {
       <main id="main">
         <Hero />
         <About />
+        <Education />
         <Skills />
         <Projects />
         <Research />
-        <Experience />
         <GitHubPanel />
         <Contact />
       </main>

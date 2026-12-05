@@ -9,6 +9,7 @@ import {
   Code,
   Copy,
   Database,
+  Download,
   ExternalLink,
   Facebook,
   Github,
@@ -47,6 +48,7 @@ const iconMap = {
   menu: Menu,
   x: X,
   sun: Sun,
+  download: Download,
   moon: Moon,
   code: Code,
   layers: Layers,
@@ -185,7 +187,7 @@ export function Typewriter({
 
     const timer = setTimeout(
       () => {
-        setText(deleting ? word.slice(0, -1) : word.slice(0, text.length + 1));
+        setText(deleting ? text.slice(0, -1) : word.slice(0, text.length + 1));
       },
       deleting ? deletingSpeed : typingSpeed,
     );
